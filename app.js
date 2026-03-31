@@ -2,7 +2,7 @@
 const WA_NUMBER = '6281234567890'; // ⚠️ Ganti dengan nomor WA toko (format: 628xxx tanpa +)
 
 if (sessionStorage.getItem('ml_logged') !== 'true') {
-  window.location.href = 'toko.html';
+  window.location.href = 'index.html';
 }
 
 const savedUser = sessionStorage.getItem('ml_user') || 'Admin';
@@ -13,7 +13,7 @@ function doLogout() {
   if (confirm('Yakin mau logout?')) {
     sessionStorage.removeItem('ml_logged');
     sessionStorage.removeItem('ml_user');
-    window.location.href = 'toko.html';
+    window.location.href = 'index.html';
   }
 }
 

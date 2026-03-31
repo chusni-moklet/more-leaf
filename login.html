@@ -303,7 +303,7 @@
   <script>
     // Cek kalau sudah login langsung ke dashboard
     if (sessionStorage.getItem('ml_logged') === 'true') {
-      window.location.href = 'index.html';
+      window.location.href = 'dashboard.html';
     }
 
     function doLogin(e) {
@@ -315,7 +315,7 @@
       if (user === 'admin' && pass === 'moreleaf123') {
         sessionStorage.setItem('ml_logged', 'true');
         sessionStorage.setItem('ml_user', user);
-        window.location.href = 'index.html';
+        window.location.href = 'dashboard.html';
       } else {
         err.classList.add('show');
         document.getElementById('password').value = '';
