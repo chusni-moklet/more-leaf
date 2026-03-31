@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>More Leaf — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #1a3a2a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* decorative blobs */
+    body::before, body::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.12;
+    }
+    body::before {
+      width: 500px; height: 500px;
+      background: #52b788;
+      top: -150px; right: -100px;
+    }
+    body::after {
+      width: 400px; height: 400px;
+      background: #52b788;
+      bottom: -120px; left: -80px;
+    }
+
+    .login-wrap {
+      display: flex;
+      width: 860px;
+      max-width: 96vw;
+      min-height: 520px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Left panel */
+    .login-left {
+      flex: 1;
+      background: linear-gradient(145deg, #1e4d35, #2d6a4f);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      text-align: center;
+    }
+
+    .brand-icon {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 0.5rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    .brand-name {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      text-transform: lowercase;
+    }
+
+    .brand-name span { color: #52b788; }
+
+    .brand-tagline {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .left-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 220px;
+    }
+
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 0.65rem 1rem;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Right panel */
+    .login-right {
+      width: 380px;
+      background: #fff;
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-right h2 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #1a3a2a;
+      margin-bottom: 0.4rem;
+    }
+
+    .login-right p {
+      color: #6b8f71;
+      font-size: 0.88rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #1a3a2a;
+      margin-bottom: 0.4rem;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap span {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.7rem 0.9rem 0.7rem 2.5rem;
+      border: 1.5px solid #e0ede4;
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      color: #1a3a2a;
+    }
+
+    .form-group input:focus {
+      border-color: #52b788;
+      box-shadow: 0 0 0 3px rgba(82,183,136,0.15);
+    }
+
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      font-size: 0.82rem;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #6b8f71;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .remember input { width: auto; padding: 0; }
+
+    .forgot { color: #52b788; font-weight: 800; text-decoration: none; }
+
+    .btn-login {
+      width: 100%;
+      padding: 0.85rem;
+      background: #1e4d35;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-login:hover { background: #2d6a4f; }
+    .btn-login:active { transform: scale(0.98); }
+
+    .error-msg {
+      display: none;
+      background: #fee2e2;
+      color: #dc2626;
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .error-msg.show { display: block; }
+
+    .login-hint {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #aac4b0;
+    }
+
+    .login-hint strong { color: #52b788; }
+
+    @media (max-width: 640px) {
+      .login-left { display: none; }
+      .login-right { width: 100%; border-radius: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-wrap">
+    <!-- Left -->
+    <div class="login-left">
+      <div class="brand">
+        <span class="brand-icon">🍪</span>
+        <div class="brand-name">more<br><span>leaf</span></div>
+        <div class="brand-tagline">Cookies & Brownies Kekinian</div>
+      </div>
+      <div class="left-badges">
+        <div class="badge-item">📊 Pantau penjualan real-time</div>
+        <div class="badge-item">📦 Kelola pesanan mudah</div>
+        <div class="badge-item">🎁 Atur promo & diskon</div>
+        <div class="badge-item">💬 Order langsung via WA</div>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="login-right">
+      <h2>Selamat datang 👋</h2>
+      <p>Login ke dashboard admin more leaf</p>
+
+      <div class="error-msg" id="errorMsg">Username atau password salah!</div>
+
+      <form id="loginForm" onsubmit="doLogin(event)">
+        <div class="form-group">
+          <label>Username</label>
+          <div class="input-wrap">
+            <span>👤</span>
+            <input type="text" id="username" placeholder="masukkan username" autocomplete="username"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span>🔒</span>
+            <input type="password" id="password" placeholder="masukkan password" autocomplete="current-password"/>
+          </div>
+        </div>
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox" id="remember"/> Ingat saya
+          </label>
+          <a href="#" class="forgot">Lupa password?</a>
+        </div>
+        <button type="submit" class="btn-login">Masuk ke Dashboard</button>
+      </form>
+
+      <div class="login-hint">
+        Demo: <strong></strong> / <strong></strong>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cek kalau sudah login langsung ke dashboard
+    if (sessionStorage.getItem('ml_logged') === 'true') {
+      window.location.href = 'index.html';
+    }
+
+    function doLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+      const err  = document.getElementById('errorMsg');
+
+      if (user === 'admin' && pass === 'moreleaf123') {
+        sessionStorage.setItem('ml_logged', 'true');
+        sessionStorage.setItem('ml_user', user);
+        window.location.href = 'index.html';
+      } else {
+        err.classList.add('show');
+        document.getElementById('password').value = '';
+        setTimeout(() => err.classList.remove('show'), 3000);
+      }
+    }
+  </script>
+</body>
+</html>

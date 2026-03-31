@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>More Leaf — Cookies & Brownies Kekinian</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="toko.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-cookie">🍪</span>
+      <div class="nav-logo">more<span>leaf</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#ulasan">Ulasan</a>
+      <a href="login.html" class="nav-admin">🔐 Admin</a>
+    </div>
+    <div class="cart-btn" onclick="toggleCart()">
+      🛒 <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">🌿 Fresh Baked Daily</div>
+      <h1>Cookies &amp; Brownies<br><span>yang bikin nagih</span></h1>
+      <p>Dibuat dari bahan premium, dipanggang dengan cinta. Pesan sekarang, langsung via WhatsApp!</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">Lihat Menu 🍪</a>
+        <a href="#tentang" class="btn-ghost">Tentang Kami</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><strong>500+</strong><span>Pelanggan</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><strong>4.9⭐</strong><span>Rating</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><strong>10+</strong><span>Varian</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-blob"></div>
+      <div class="hero-emojis">
+        <span class="he he1">🍫</span>
+        <span class="he he2">🍪</span>
+        <span class="he he3">🌿</span>
+        <span class="he he4">🧁</span>
+        <span class="he he5">🍯</span>
+        <span class="he he6">⭐</span>
+      </div>
+      <div class="hero-card">
+        <div class="hc-emoji">🍪</div>
+        <div class="hc-text">
+          <div class="hc-name">Cookies Choco Chip</div>
+          <div class="hc-price">Rp 45.000</div>
+        </div>
+        <div class="hc-badge">Best Seller 🔥</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATEGORI -->
+  <section class="kategori-section">
+    <div class="container">
+      <div class="kat-tabs">
+        <button class="kat-tab active" data-kat="semua">Semua</button>
+        <button class="kat-tab" data-kat="cookies">🍪 Cookies</button>
+        <button class="kat-tab" data-kat="brownies">🍫 Brownies</button>
+        <button class="kat-tab" data-kat="bundle">🎁 Bundle</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-head">
+        <h2>Menu Kami 🍪</h2>
+        <p>Semua dibuat fresh, tanpa pengawet</p>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- BANNER PROMO -->
+  <section class="promo-banner">
+    <div class="container">
+      <div class="promo-inner">
+        <div class="promo-left">
+          <div class="promo-tag">🎉 Promo Spesial</div>
+          <h3>Pakai kode <span>LEAFDAY10</span></h3>
+          <p>Diskon 10% untuk semua produk. Berlaku s/d 30 Apr 2026</p>
+        </div>
+        <div class="promo-right">
+          <div class="promo-code" onclick="copyCode()">LEAFDAY10 📋</div>
+          <div class="promo-copy-hint" id="copyHint">Klik untuk copy!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section class="tentang-section" id="tentang">
+    <div class="container tentang-grid">
+      <div class="tentang-visual">
+        <div class="tentang-blob"></div>
+        <div class="tentang-emojis">
+          <div class="te-card">🍪<br><small>Cookies</small></div>
+          <div class="te-card">🍫<br><small>Brownies</small></div>
+          <div class="te-card">🌿<br><small>Matcha</small></div>
+          <div class="te-card">🎁<br><small>Bundle</small></div>
+        </div>
+      </div>
+      <div class="tentang-content">
+        <div class="section-tag">🌿 Tentang Kami</div>
+        <h2>Dibuat dengan bahan terbaik</h2>
+        <p>More Leaf hadir untuk kamu yang cinta camilan berkualitas. Setiap gigitan cookies dan brownies kami dibuat dari bahan pilihan, dipanggang fresh setiap hari.</p>
+        <div class="tentang-points">
+          <div class="tp">✅ Tanpa pengawet buatan</div>
+          <div class="tp">✅ Bahan premium lokal</div>
+          <div class="tp">✅ Dipanggang fresh setiap hari</div>
+          <div class="tp">✅ Kemasan cantik & higienis</div>
+        </div>
+        <a href="#menu" class="btn-primary" style="display:inline-flex;margin-top:1.5rem">Pesan Sekarang 🍪</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ULASAN -->
+  <section class="ulasan-section" id="ulasan">
+    <div class="container">
+      <div class="section-head">
+        <h2>Kata Mereka ⭐</h2>
+        <p>Lebih dari 500 pelanggan puas</p>
+      </div>
+      <div class="ulasan-grid">
+        <div class="ulasan-card">
+          <div class="ul-stars">⭐⭐⭐⭐⭐</div>
+          <p>"Brownies matchanya enak banget! Teksturnya lembut, rasa matchanya pas. Udah jadi langganan tetap nih."</p>
+          <div class="ul-user"><div class="ul-av" style="background:#4ade80">A</div><div><strong>Aisyah R.</strong><small>Jakarta</small></div></div>
+        </div>
+        <div class="ulasan-card">
+          <div class="ul-stars">⭐⭐⭐⭐⭐</div>
+          <p>"Cookies choco chip-nya crispy di luar, chewy di dalam. Persis kayak yang dijual di kafe mahal tapi harganya ramah!"</p>
+          <div class="ul-user"><div class="ul-av" style="background:#f59e0b">B</div><div><strong>Budi S.</strong><small>Bandung</small></div></div>
+        </div>
+        <div class="ulasan-card">
+          <div class="ul-stars">⭐⭐⭐⭐⭐</div>
+          <p>"Pesan buat hampers, packagingnya super cantik. Teman-teman pada suka! Pasti order lagi buat acara berikutnya."</p>
+          <div class="ul-user"><div class="ul-av" style="background:#818cf8">C</div><div><strong>Citra M.</strong><small>Surabaya</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-size:1.5rem">more<span>leaf</span></div>
+        <p>Cookies & Brownies kekinian,<br>dibuat dengan cinta 🍪</p>
+      </div>
+      <div class="footer-links">
+        <strong>Menu</strong>
+        <a href="#menu">Cookies</a>
+        <a href="#menu">Brownies</a>
+        <a href="#menu">Bundle</a>
+      </div>
+      <div class="footer-links">
+        <strong>Info</strong>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#ulasan">Ulasan</a>
+        <a href="login.html">Admin Login</a>
+      </div>
+      <div class="footer-wa">
+        <strong>Hubungi Kami</strong>
+        <p>Pesan langsung via WhatsApp</p>
+        <a class="footer-wa-btn" id="footerWA" href="#">💬 Chat WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 More Leaf. All rights reserved.</div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-head">
+      <h3>Keranjang 🛒</h3>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">Keranjang masih kosong 🍪</div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">Total: <strong id="cartTotal">Rp 0</strong></div>
+      <button class="btn-checkout" onclick="checkout()">💬 Pesan via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="toko.js"></script>
+</body>
+</html>

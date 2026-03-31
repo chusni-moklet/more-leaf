@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>More Leaf — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">🍪</div>
+      <div class="logo-text">more<br><span>leaf</span></div>
+    </div>
+    <nav>
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="icon">📊</span> Dashboard
+      </a>
+      <a href="#" class="nav-item" data-page="products">
+        <span class="icon">🍫</span> Produk
+      </a>
+      <a href="#" class="nav-item" data-page="orders">
+        <span class="icon">📦</span> Pesanan
+      </a>
+      <a href="#" class="nav-item" data-page="customers">
+        <span class="icon">👥</span> Pelanggan
+      </a>
+      <a href="#" class="nav-item" data-page="promo">
+        <span class="icon">🎁</span> Promo
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar">ML</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarUser">Admin</div>
+        <div class="user-role">Owner</div>
+      </div>
+      <button class="btn-logout" onclick="doLogout()" title="Logout">🚪</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 id="page-title">Dashboard</h1>
+        <p id="page-sub">Selamat datang kembali 👋</p>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" placeholder="Cari produk, pesanan..." />
+        </div>
+        <div class="notif-btn">🔔<span class="badge">3</span></div>
+      </div>
+    </header>
+
+    <!-- Dashboard Page -->
+    <section class="page active" id="page-dashboard">
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card green">
+          <div class="stat-icon">💰</div>
+          <div class="stat-info">
+            <div class="stat-value">Rp 4.280.000</div>
+            <div class="stat-label">Pendapatan Hari Ini</div>
+            <div class="stat-change up">+12% dari kemarin</div>
+          </div>
+        </div>
+        <div class="stat-card cream">
+          <div class="stat-icon">📦</div>
+          <div class="stat-info">
+            <div class="stat-value">38</div>
+            <div class="stat-label">Pesanan Masuk</div>
+            <div class="stat-change up">+5 pesanan baru</div>
+          </div>
+        </div>
+        <div class="stat-card brown">
+          <div class="stat-icon">🍪</div>
+          <div class="stat-info">
+            <div class="stat-value">142</div>
+            <div class="stat-label">Cookies Terjual</div>
+            <div class="stat-change up">+18% minggu ini</div>
+          </div>
+        </div>
+        <div class="stat-card dark">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-info">
+            <div class="stat-value">4.9</div>
+            <div class="stat-label">Rating Rata-rata</div>
+            <div class="stat-change up">dari 210 ulasan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart + Best Seller -->
+      <div class="mid-grid">
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Penjualan Mingguan</h3>
+            <div class="chart-tabs">
+              <button class="tab active">Minggu</button>
+              <button class="tab">Bulan</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="salesChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card bestseller-card">
+          <div class="card-header">
+            <h3>Best Seller 🔥</h3>
+          </div>
+          <ul class="bestseller-list">
+            <li>
+              <div class="bs-rank">1</div>
+              <div class="bs-emoji">🍫</div>
+              <div class="bs-info">
+                <div class="bs-name">Brownies Matcha</div>
+                <div class="bs-sold">89 terjual</div>
+              </div>
+              <div class="bs-bar-wrap"><div class="bs-bar" style="width:90%"></div></div>
+            </li>
+            <li>
+              <div class="bs-rank">2</div>
+              <div class="bs-emoji">🍪</div>
+              <div class="bs-info">
+                <div class="bs-name">Cookies Choco Chip</div>
+                <div class="bs-sold">74 terjual</div>
+              </div>
+              <div class="bs-bar-wrap"><div class="bs-bar" style="width:75%"></div></div>
+            </li>
+            <li>
+              <div class="bs-rank">3</div>
+              <div class="bs-emoji">🌿</div>
+              <div class="bs-info">
+                <div class="bs-name">Cookies Greentea</div>
+                <div class="bs-sold">61 terjual</div>
+              </div>
+              <div class="bs-bar-wrap"><div class="bs-bar" style="width:62%"></div></div>
+            </li>
+            <li>
+              <div class="bs-rank">4</div>
+              <div class="bs-emoji">🧁</div>
+              <div class="bs-info">
+                <div class="bs-name">Brownies Oreo</div>
+                <div class="bs-sold">48 terjual</div>
+              </div>
+              <div class="bs-bar-wrap"><div class="bs-bar" style="width:48%"></div></div>
+            </li>
+            <li>
+              <div class="bs-rank">5</div>
+              <div class="bs-emoji">🍯</div>
+              <div class="bs-info">
+                <div class="bs-name">Cookies Salted Caramel</div>
+                <div class="bs-sold">35 terjual</div>
+              </div>
+              <div class="bs-bar-wrap"><div class="bs-bar" style="width:35%"></div></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="card orders-card">
+        <div class="card-header">
+          <h3>Pesanan Terbaru</h3>
+          <a href="#" class="see-all">Lihat semua →</a>
+        </div>
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Pelanggan</th>
+              <th>Produk</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#ML-0091</td>
+              <td><div class="cust"><div class="cust-av" style="background:#4ade80">A</div>Aisyah R.</div></td>
+              <td>Brownies Matcha x2</td>
+              <td>Rp 120.000</td>
+              <td><span class="badge-status done">Selesai</span></td>
+              <td>10 menit lalu</td>
+            </tr>
+            <tr>
+              <td>#ML-0090</td>
+              <td><div class="cust"><div class="cust-av" style="background:#f59e0b">B</div>Budi S.</div></td>
+              <td>Cookies Choco Chip x3</td>
+              <td>Rp 135.000</td>
+              <td><span class="badge-status process">Diproses</span></td>
+              <td>25 menit lalu</td>
+            </tr>
+            <tr>
+              <td>#ML-0089</td>
+              <td><div class="cust"><div class="cust-av" style="background:#818cf8">C</div>Citra M.</div></td>
+              <td>Cookies Greentea x1</td>
+              <td>Rp 45.000</td>
+              <td><span class="badge-status ship">Dikirim</span></td>
+              <td>1 jam lalu</td>
+            </tr>
+            <tr>
+              <td>#ML-0088</td>
+              <td><div class="cust"><div class="cust-av" style="background:#f87171">D</div>Dian P.</div></td>
+              <td>Brownies Oreo x4</td>
+              <td>Rp 200.000</td>
+              <td><span class="badge-status done">Selesai</span></td>
+              <td>2 jam lalu</td>
+            </tr>
+            <tr>
+              <td>#ML-0087</td>
+              <td><div class="cust"><div class="cust-av" style="background:#34d399">E</div>Eko W.</div></td>
+              <td>Cookies Salted Caramel x2</td>
+              <td>Rp 90.000</td>
+              <td><span class="badge-status cancel">Dibatalkan</span></td>
+              <td>3 jam lalu</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- Products Page -->
+    <section class="page" id="page-products">
+      <div class="products-toolbar">
+        <button class="btn-add" onclick="openModal()">+ Tambah Produk</button>
+        <div class="filter-tabs">
+          <button class="tab active">Semua</button>
+          <button class="tab">Cookies</button>
+          <button class="tab">Brownies</button>
+        </div>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-emoji">🍫</div>
+          <div class="product-name">Brownies Matcha</div>
+          <div class="product-price">Rp 60.000</div>
+          <div class="product-stock">Stok: 24</div>
+          <div class="product-actions">
+            <button class="btn-edit">Edit</button>
+            <button class="btn-del">Hapus</button>
+          </div>
+          <button class="btn-wa" onclick="orderWA('Brownies Matcha','Rp 60.000')">💬 Pesan via WA</button>
+        </div>
+        <div class="product-card">
+          <div class="product-emoji">🍪</div>
+          <div class="product-name">Cookies Choco Chip</div>
+          <div class="product-price">Rp 45.000</div>
+          <div class="product-stock">Stok: 40</div>
+          <div class="product-actions">
+            <button class="btn-edit">Edit</button>
+            <button class="btn-del">Hapus</button>
+          </div>
+          <button class="btn-wa" onclick="orderWA('Cookies Choco Chip','Rp 45.000')">💬 Pesan via WA</button>
+        </div>
+        <div class="product-card">
+          <div class="product-emoji">🌿</div>
+          <div class="product-name">Cookies Greentea</div>
+          <div class="product-price">Rp 45.000</div>
+          <div class="product-stock">Stok: 18</div>
+          <div class="product-actions">
+            <button class="btn-edit">Edit</button>
+            <button class="btn-del">Hapus</button>
+          </div>
+          <button class="btn-wa" onclick="orderWA('Cookies Greentea','Rp 45.000')">💬 Pesan via WA</button>
+        </div>
+        <div class="product-card">
+          <div class="product-emoji">🧁</div>
+          <div class="product-name">Brownies Oreo</div>
+          <div class="product-price">Rp 50.000</div>
+          <div class="product-stock">Stok: 12</div>
+          <div class="product-actions">
+            <button class="btn-edit">Edit</button>
+            <button class="btn-del">Hapus</button>
+          </div>
+          <button class="btn-wa" onclick="orderWA('Brownies Oreo','Rp 50.000')">💬 Pesan via WA</button>
+        </div>
+        <div class="product-card">
+          <div class="product-emoji">🍯</div>
+          <div class="product-name">Cookies Salted Caramel</div>
+          <div class="product-price">Rp 45.000</div>
+          <div class="product-stock">Stok: 30</div>
+          <div class="product-actions">
+            <button class="btn-edit">Edit</button>
+            <button class="btn-del">Hapus</button>
+          </div>
+          <button class="btn-wa" onclick="orderWA('Cookies Salted
+      </div>
+    </section>
+
+    <!-- Orders Page -->
+    <section class="page" id="page-orders">
+      <div class="orders-filter">
+        <button class="tab active">Semua</button>
+        <button class="tab">Diproses</button>
+        <button class="tab">Dikirim</button>
+        <button class="tab">Selesai</button>
+      </div>
+      <div class="card orders-card" style="margin-top:1rem">
+        <table class="orders-table">
+          <thead>
+            <tr><th>ID</th><th>Pelanggan</th><th>Produk</th><th>Total</th><th>Status</th><th>Aksi</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#ML-0091</td>
+              <td>Aisyah R.</td>
+              <td>Brownies Matcha x2</td>
+              <td>Rp 120.000</td>
+              <td><span class="badge-status done">Selesai</span></td>
+              <td><button class="btn-edit">Detail</button></td>
+            </tr>
+            <tr>
+              <td>#ML-0090</td>
+              <td>Budi S.</td>
+              <td>Cookies Choco Chip x3</td>
+              <td>Rp 135.000</td>
+              <td><span class="badge-status process">Diproses</span></td>
+              <td><button class="btn-edit">Detail</button></td>
+            </tr>
+            <tr>
+              <td>#ML-0089</td>
+              <td>Citra M.</td>
+              <td>Cookies Greentea x1</td>
+              <td>Rp 45.000</td>
+              <td><span class="badge-status ship">Dikirim</span></td>
+              <td><button class="btn-edit">Detail</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Customers Page -->
+    <section class="page" id="page-customers">
+      <div class="card" style="padding:1.5rem">
+        <div class="card-header"><h3>Daftar Pelanggan</h3></div>
+        <table class="orders-table">
+          <thead>
+            <tr><th>Nama</th><th>Email</th><th>Total Pesanan</th><th>Total Belanja</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="cust"><div class="cust-av" style="background:#4ade80">A</div>Aisyah R.</div></td>
+              <td>[email protected]</td>
+              <td>12 pesanan</td>
+              <td>Rp 540.000</td>
+              <td><span class="badge-status done">Aktif</span></td>
+            </tr>
+            <tr>
+              <td><div class="cust"><div class="cust-av" style="background:#f59e0b">B</div>Budi S.</div></td>
+              <td>[email protected]</td>
+              <td>8 pesanan</td>
+              <td>Rp 360.000</td>
+              <td><span class="badge-status done">Aktif</span></td>
+            </tr>
+            <tr>
+              <td><div class="cust"><div class="cust-av" style="background:#818cf8">C</div>Citra M.</div></td>
+              <td>[email protected]</td>
+              <td>5 pesanan</td>
+              <td>Rp 225.000</td>
+              <td><span class="badge-status ship">Baru</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Promo Page -->
+    <section class="page" id="page-promo">
+      <div class="promo-grid">
+        <div class="promo-card active-promo">
+          <div class="promo-badge">Aktif</div>
+          <div class="promo-emoji">🎉</div>
+          <div class="promo-name">LEAFDAY10</div>
+          <div class="promo-desc">Diskon 10% untuk semua produk</div>
+          <div class="promo-exp">Berlaku s/d 30 Apr 2026</div>
+        </div>
+        <div class="promo-card">
+          <div class="promo-badge inactive">Nonaktif</div>
+          <div class="promo-emoji">🍪</div>
+          <div class="promo-name">COOKIEFREE</div>
+          <div class="promo-desc">Beli 3 gratis 1 cookies</div>
+          <div class="promo-exp">Berlaku s/d 15 Apr 2026</div>
+        </div>
+        <div class="promo-card add-card" onclick="alert('Fitur tambah promo segera hadir!')">
+          <div class="add-icon">+</div>
+          <div class="add-label">Buat Promo Baru</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Tambah Produk -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Tambah Produk Baru</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <form onsubmit="return false">
+        <div class="form-group">
+          <label>Nama Produk</label>
+          <input type="text" placeholder="cth: Brownies Matcha" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Harga</label>
+            <input type="text" placeholder="Rp 0" />
+          </div>
+          <div class="form-group">
+            <label>Stok</label>
+            <input type="number" placeholder="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Kategori</label>
+          <select>
+            <option>Cookies</option>
+            <option>Brownies</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Deskripsi</label>
+          <textarea placeholder="Deskripsi produk..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeModal()">Batal</button>
+          <button type="submit" class="btn-save">Simpan Produk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
